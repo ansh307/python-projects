@@ -1,0 +1,26 @@
+import pandas as pd
+import numpy as np
+from sklearn import linear_model
+!pip install word2number
+from word2number import w2n
+df = pd.read_csv("https://raw.githubusercontent.com/codebasics/py/master/ML/2_linear_reg_multivariate/Exercise/hiring.csv")
+
+df["experience"] = df["experience"].fillna("zero")
+
+	y = []
+	for x in df.experience:
+	  y.append(w2n.word_to_num(x))        or    df.experience = df.experience.apply(w2n.word_to_num)
+	y
+	df.experience = y
+	df
+
+mean_ = math.floor( df[["test_score(out of 10)"]].mean())
+
+df[["test_score(out of 10)"]] = df[["test_score(out of 10)"]].fillna(mean_)
+
+# linear regression
+reg = linear_model.LinearRegression()
+reg.fit(df.drop("salary($)" , axis = "columns" ) ,df[["salary($)"]])
+
+reg.predict([[2,9,6]])
+reg.predict([[12,10,10]])

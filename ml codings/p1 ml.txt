@@ -1,0 +1,26 @@
+import pandas as pd
+import numpy as np
+from sklearn import linear_model
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("https://raw.githubusercontent.com/codebasics/py/master/ML/1_linear_reg/Exercise/canada_per_capita_income.csv")
+df
+
+%matplotlib inline
+plt.xlabel("year")
+plt.ylabel("per capita income (US$)")
+plt.scatter(df.year,df[["per capita income (US$)"]],color="red",marker = "+")
+
+new_df = df.drop("per capita income (US$)" , axis="columns")
+new_df
+pci = df[["per capita income (US$)"]]
+
+#linear_regression model
+reg = linear_model.LinearRegression()
+reg.fit(new_df , pci)
+reg.predict([[2020]])
+
+#verify
+reg.coef_
+reg.intercept_
+y = m*x +c
